@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+reports/
+build/
+dist/
+*.egg-info/
+
+# Secrets: never commit
+ansible/secrets.yml
+ansible/.secrets/
+*.pem
+*.key
+.env
+.env.*
+vault-init.json
+
+# Data (large / regenerable)
+ml/data/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local planning notes and agent instructions (not part of the deliverable)
+CLAUDE.md
+docs/PLAN.md
+docs/PROGRESS.md
+docs/handoff/
