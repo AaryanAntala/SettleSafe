@@ -1,0 +1,40 @@
+# envsubst: IMAGE, BUILD
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate-${BUILD}
+  namespace: settlesafe
+  labels: { app: db-migrate }
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 1800
+  template:
+    metadata:
+      labels: { app: db-migrate }
+      annotations:
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/role: settlesafe-migrate
+        vault.hashicorp.com/agent-pre-populate-only: "true"
+        vault.hashicorp.com/agent-requests-cpu: 10m
+        vault.hashicorp.com/agent-limits-cpu: 100m
+        vault.hashicorp.com/agent-requests-mem: 32Mi
+        vault.hashicorp.com/agent-limits-mem: 64Mi
+        vault.hashicorp.com/agent-inject-secret-migrate-db: secret/data/settlesafe/pg-superuser
+        vault.hashicorp.com/agent-inject-template-migrate-db: |
+          {{- with secret "secret/data/settlesafe/pg-superuser" -}}{{ .Data.data.dsn }}{{- end }}
+        vault.hashicorp.com/agent-inject-secret-app-user: secret/data/settlesafe/db
+        vault.hashicorp.com/agent-inject-template-app-user: |
+          {{- with secret "secret/data/settlesafe/db" -}}
+          export APP_DB_USER="{{ .Data.data.username }}"
+          export APP_DB_PASSWORD="{{ .Data.data.password }}"
+          {{- end }}
+    spec:
+      serviceAccountName: settlesafe-migrate
+      restartPolicy: Never
+      containers:
+        - name: job
+          image: ${IMAGE}
+          command: ["sh", "-c", ". /vault/secrets/app-user && exec python -m app.common.migrate"]
+          env:
+            - { name: SERVICE_NAME, value: db-migrate }
+            - { name: DATABASE_DSN_FILE, value: /vault/secrets/migrate-db }
