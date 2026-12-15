@@ -21,7 +21,7 @@ ARG GIT_SHA=dev
 ARG BUILD_NUMBER=0
 ARG IMAGE_TAG=local
 ENV GIT_SHA=${GIT_SHA} BUILD_NUMBER=${BUILD_NUMBER} IMAGE_TAG=${IMAGE_TAG}
-LABEL org.opencontainers.image.source="https://github.com/NirbhaySharma504/settlesafe" \
+LABEL org.opencontainers.image.source="https://github.com/AaryanAntala/SettleSafe" \
       org.opencontainers.image.revision="${GIT_SHA}"
 
 RUN useradd --system --uid 10001 --no-create-home settlesafe
