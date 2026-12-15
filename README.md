@@ -28,6 +28,10 @@ SettleSafe is a UPI-style payment-settlement service, shipped by a Jenkins pipel
   - HPA 2 → 6 pods with 0 errors in 127,847 requests.
   - 26 deploys and 12,699 probes during rollouts, all with 0 errors.
 
+**Docker Hub images:**
+- App: https://hub.docker.com/r/hades504/settlesafe
+- ML service: https://hub.docker.com/r/hades504/settlesafe-ml
+
 **Docs:**
 - Report: [docs/report.md](docs/report.md)
 - Results: [docs/results.md](docs/results.md)
