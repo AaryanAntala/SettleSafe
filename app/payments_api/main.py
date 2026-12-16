@@ -1,4 +1,4 @@
-"""payments-api: accepts UPI-style payments and shows the settlement dashboard (PLAN §4.1).
+"""test-payments-api: accepts UPI-style payments and shows the settlement dashboard (PLAN §4.1).
 
 Run: ``uvicorn app.payments_api.main:app --host 0.0.0.0 --port 8000``
 """
